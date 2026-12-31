@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>MARYTAN · conectando</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0B0B12;color:#F3EFE6;
+       font:16px/1.5 "Segoe UI",system-ui,sans-serif;padding:16px;box-sizing:border-box}
+  b{color:#FF7A1A}
+</style>
+</head>
+<body>
+<div>
+  <p><b>MARYTAN</b> · devolviendo la autorización a tu ordenador…</p>
+  <p id="m" style="color:#9A97A6;font-size:14px"></p>
+</div>
+<script>
+  // Forwards the OAuth code to the control panel running on this computer.
+  // Nothing is stored or sent anywhere else.
+  var q = window.location.search;
+  if (q) {
+    window.location.replace("http://127.0.0.1:8765/oauth/callback" + q);
+  } else {
+    document.getElementById("m").textContent = "No hay código de autorización en esta dirección.";
+  }
+</script>
+</body>
+</html>
